@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Space Warriors — SPACE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23021688'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,sans-serif' font-weight='800' font-size='14' fill='white'>S</text></svg>"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #021688; --dark: #010e50; --orange: #ff7200;
+      --warm: #f6f4f0; --white: #fff; --ink: #1a1a2e;
+      --muted: #7a7a8c; --rule: #e8e8f0;
+      --font: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+    body { font-family: var(--font); background: var(--warm); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    /* ── HEADER ── */
+    .hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 58px; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+    .hdr-logo { font-weight: 800; font-size: 1.05rem; letter-spacing: .05em; color: #fff; text-decoration: none; }
+    .hdr-back { position: absolute; left: 24px; display: flex; align-items: center; gap: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); text-decoration: none; border: none; background: none; cursor: pointer; transition: color .2s; }
+    .hdr-back:hover { color: #fff; }
+    .hdr-back svg { width: 14px; height: 14px; }
+
+    /* ── HERO — matches careers page style ── */
+    .hero {
+      background: var(--navy);
+      padding: 88px 20px 80px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size: 52px 52px; pointer-events: none; }
+    .hero::after { content: ''; position: absolute; left: 50%; top: -60px; transform: translateX(-50%); width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle,rgba(255,114,0,.1) 0%,transparent 65%); pointer-events: none; }
+    .hero-emblem { display: none; }
+    .hero-floats { display: none; }
+    .s-cue { display: none; }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 680px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); border-radius: 999px; padding: 5px 14px; margin-bottom: 18px; }
+    .hbd { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+    .hero-badge span { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .hero-title { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; color: #fff; line-height: 1.04; letter-spacing: -.03em; text-transform: uppercase; margin-bottom: 14px; }
+    .hero-title em { font-style: normal; color: var(--orange); display: inline; }
+    .hero-sub { font-size: .96rem; color: #fff; font-weight: 400; line-height: 1.78; max-width: 500px; margin: 0 auto 28px; }
+    .hero-stats { display: flex; justify-content: center; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; margin-top: 4px; }
+    .hs { padding: 14px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,.1); }
+    .hs:last-child { border-right: none; }
+    .hs-n { display: block; font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: -.04em; line-height: 1; }
+    .hs-n sup { font-size: 50%; color: var(--orange); vertical-align: super; }
+    .hs-l { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 4px; }
+    @media(min-width:768px){ .hero { padding: 110px 40px 96px; } }
+
+    /* ── FILTER ── */
+    .fbar { background: var(--white); border-bottom: 1px solid var(--rule); position: sticky; top: 58px; z-index: 100; padding: 0 40px; }
+    .finner { max-width: 1300px; margin: 0 auto; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .finner::-webkit-scrollbar { display: none; }
+    .ftab { padding: 15px 18px; font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #555568; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; border-top: none; border-left: none; border-right: none; background: none; font-family: var(--font); transition: color .2s, border-color .2s; }
+    .ftab.active { color: var(--navy); border-bottom-color: var(--navy); }
+    .ftab:hover { color: var(--navy); }
+
+    /* ── DEPT HEADER ── */
+    .dept-hd { max-width: 1300px; margin: 0 auto; padding: 60px 40px 36px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media(max-width:640px){.dept-hd{padding:36px 16px 20px;} .dept-nick{font-size:.82rem;}}
+    .dept-ew { font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .dept-ew::before { content:''; width:24px; height:1px; background:var(--orange); }
+    .dept-title { font-size: clamp(1.8rem,4vw,3rem); font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: -.03em; }
+    .dept-nick { font-size: .88rem; color: #555568; font-weight: 400; line-height: 1.6; margin-top: 6px; max-width: 560px; }
+    .dept-count { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(2,22,136,.25); background: rgba(2,22,136,.05); border-radius: 999px; padding: 5px 14px; }
+
+    /* ── GRID ── */
+    .tgrid { max-width: 1300px; margin: 0 auto; padding: 0 40px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap: 18px; }
+    .tgrid.exec-grid { grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); }
+    @media(max-width:640px){ .tgrid, .tgrid.exec-grid { padding:0 16px 48px; grid-template-columns: repeat(2,1fr); gap:12px; } }
+
+    /* ── WARRIOR CARD ── */
+    .wcard { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; transition: transform .25s, box-shadow .25s; position: relative; cursor: default; }
+    .wcard:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(2,22,136,.1); }
+    .wcard-av { display: flex; align-items: center; justify-content: center; padding: 24px 24px 0; }
+    .wcard-av svg { width: 130px; height: 148px; overflow: visible; }
+    @media (max-width: 640px) {
+      .wcard-av { padding: 16px 16px 0; }
+      .wcard-av svg { width: 88px; height: 100px; }
+      .wcard-body { padding: 10px 12px 14px; }
+      .wcard-name { font-size: .78rem; }
+      .wcard-role { font-size: .65rem; margin-bottom: 7px; }
+      .wcard-num  { font-size: .58rem; }
+      .wcard { border-radius: 12px; }
+      .tgrid { gap: 10px; }
+      .hero-stats { flex-wrap: wrap; border: none; gap: 0; border-top: 1px solid rgba(255,255,255,.1); border-left: 1px solid rgba(255,255,255,.1); }
+      .hs { border: none; border-right: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); flex: 1; min-width: 80px; padding: 12px 10px; }
+      .hs-n { font-size: 1.3rem; }
+      .dept-hd { padding: 36px 16px 20px; }
+      .dept-title { font-size: 1.6rem; }
+      .wcard-li { font-size: .62rem; padding: 6px 10px; }
+      .wtags { display: none; }
+      .wfun { display: none; }
+    }
+    .wcard-body { padding: 14px 18px 18px; text-align: center; }
+    .wcard-num { font-size: .72rem; font-weight: 800; letter-spacing: .14em; color: rgba(2,22,136,.2); margin-bottom: 3px; }
+    .wcard-name { font-size: .84rem; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 3px; }
+    .wcard-role { font-size: .68rem; font-weight: 600; color: #555568; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+    .wtags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; justify-content: center; }
+    .tag { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+    .tn { background: rgba(2,22,136,.07); color: var(--navy); }
+    .to { background: rgba(255,114,0,.1); color: var(--orange); }
+    .tg { background: rgba(5,150,105,.1); color: #059669; }
+    .tp { background: rgba(109,40,217,.1); color: #6d28d9; }
+    .wcard-li { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0077b5; text-decoration: none; border: 1px solid rgba(0,119,181,.2); border-radius: 8px; padding: 7px 12px; transition: all .2s; width: 100%; justify-content: center; }
+    .wcard-li:hover { background: #0077b5; color: #fff; border-color: #0077b5; }
+    .wcard-li svg { width: 12px; height: 12px; }
+    /* Exec cards: flex column so LinkedIn always pins to bottom */
+    .wcard.exec { border-top: 3px solid var(--navy); display: flex; flex-direction: column; }
+    .wcard.exec .wcard-av { flex-shrink: 0; }
+    .wcard.exec .wcard-body { flex: 1; display: flex; flex-direction: column; }
+    .wcard.exec .wcard-li { margin-top: auto; }
+    .wfun { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); color: #fff; font-size: .78rem; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; }
+    .wfun::after { content: attr(data-fact); position: absolute; top: 28px; right: 0; background: var(--navy); color: #fff; font-size: .78rem; font-weight: 500; letter-spacing: .02em; line-height: 1.6; padding: 8px 12px; border-radius: 8px; width: 180px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; text-transform: none; }
+    .wfun:hover::after { opacity: 1; }
+
+    /* ── CTA BAND ── */
+    .cta-band { background: var(--navy); padding: 72px 40px; text-align: center; }
+    .cta-band p { font-size: .82rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 14px; }
+    .cta-band h2 { font-size: clamp(1.8rem,5vw,4rem); font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: -.03em; line-height: 1; margin-bottom: 28px; }
+    .cta-band h2 em { font-style: normal; color: var(--orange); }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 36px; background: var(--orange); color: #fff; border-radius: 8px; font-family: var(--font); font-size: .9rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: all .2s; }
+    .cta-btn:hover { background: #e56500; transform: translateY(-2px); }
+    .sfoot { background: var(--navy); border-top: 1px solid rgba(255,255,255,.07); padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .fc { font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.25); }
+    .fl { display: flex; gap: 20px; }
+    .fl a { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.3); text-decoration: none; transition: color .2s; }
+    .fl a:hover { color: rgba(255,255,255,.75); }
+
+    /* reveal */
+    .r { opacity:1; transform:none; transition:opacity .55s ease, transform .55s ease; }
+
+    /* Commander (Ashok) */
+    .commander-row {
+      max-width: 1300px; margin: 0 auto;
+      padding: 0 40px 32px;
+      display: flex; justify-content: center;
+    }
+    @media (max-width: 640px) { .commander-row { padding: 0 16px 24px; } }
+    .wcard.commander {
+      max-width: 268px; width: 100%;
+      border-top: 3px solid var(--orange);
+    }
+    .wcard.commander .wcard-body {
+      text-align: center;
+      padding-bottom: 22px;
+    }
+    .wcard.commander .wtags { justify-content: center; }
+    .wcard.commander .wcard-li { margin-top: 2px; }
+    .r.will-animate { opacity:0; transform:translateY(14px); }
+    .r.will-animate.in { opacity:1; transform:none; }
+    .d1{transition-delay:.06s} .d2{transition-delay:.12s} .d3{transition-delay:.18s}
+    .d4{transition-delay:.24s} .d5{transition-delay:.30s} .d6{transition-delay:.36s}
+
+    /* ═══════════════════════════════════════
+       FULL RESPONSIVE — ALL SCREENS
+    ═══════════════════════════════════════ */
+
+    /* Foldable closed / tiny ≤ 280px */
+    @media(max-width:280px){
+      .hdr { padding: 0 10px; }
+      .hero { padding: 52px 10px 44px; }
+      .hero-title { font-size: 1.6rem; }
+      .hero-stats { flex-direction: column; border-radius: 8px; }
+      .hs { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); padding: 10px; }
+      .hs:last-child { border-bottom: none; }
+      .tgrid, .tgrid.exec-grid { grid-template-columns: 1fr; padding: 0 10px 32px; gap: 10px; }
+      .dept-hd { padding: 28px 10px 16px; }
+      .fbar { padding: 0 10px; }
+      .cta-band { padding: 40px 12px; }
+      .sfoot { padding: 16px 12px; flex-direction: column; align-items: center; }
+    }
+
+    /* Small phone 280–360px */
+    @media(min-width:281px) and (max-width:360px){
+      .hero { padding: 60px 14px 50px; }
+      .hero-title { font-size: 1.8rem; }
+      .tgrid, .tgrid.exec-grid { padding: 0 12px 40px; gap: 10px; }
+      .dept-hd { padding: 32px 12px 18px; }
+      .fbar { padding: 0 12px; }
+    }
+
+    /* Phone 360–480px */
+    @media(max-width:480px){
+      .hero-sub { font-size: .86rem; }
+      .ftab { padding: 12px 14px; font-size: .74rem; letter-spacing: .06em; }
+      .dept-count { display: none; }
+      .cta-band { padding: 52px 18px; }
+      .cta-band h2 { font-size: 1.8rem; }
+      .sfoot { padding: 18px 16px; flex-direction: column; align-items: flex-start; gap: 14px; }
+      .wcard-av svg { width: 82px; height: 94px; }
+      .commander-row .wcard { max-width: 100%; }
+    }
+
+    /* Foldable open / large phone 480–640px */
+    @media(min-width:480px) and (max-width:639px){
+      .hero { padding: 76px 24px 64px; }
+      .tgrid, .tgrid.exec-grid { grid-template-columns: repeat(2,1fr); padding: 0 20px 48px; }
+    }
+
+    /* Tablet portrait 640–768px */
+    @media(min-width:640px) and (max-width:767px){
+      .hero { padding: 80px 32px 72px; }
+      .tgrid { padding: 0 24px 56px; grid-template-columns: repeat(3,1fr); gap: 14px; }
+      .tgrid.exec-grid { grid-template-columns: repeat(2,1fr); }
+      .dept-hd { padding: 48px 24px 28px; }
+      .fbar { padding: 0 24px; }
+    }
+
+    /* iPad portrait 768–1024px */
+    @media(min-width:768px) and (max-width:1023px){
+      .tgrid { padding: 0 32px 60px; grid-template-columns: repeat(3,1fr); gap: 16px; }
+      .tgrid.exec-grid { grid-template-columns: repeat(3,1fr); }
+      .dept-hd { padding: 52px 32px 32px; max-width: 100%; }
+      .fbar { padding: 0 32px; }
+      .commander-row { padding: 0 32px 28px; }
+      .cta-band { padding: 64px 32px; }
+      .sfoot { padding: 20px 32px; }
+    }
+
+    /* iPad landscape / small laptop 1024–1280px */
+    @media(min-width:1024px) and (max-width:1279px){
+      .tgrid { padding: 0 40px 60px; grid-template-columns: repeat(4,1fr); gap: 18px; }
+      .tgrid.exec-grid { grid-template-columns: repeat(3,1fr); }
+    }
+
+    /* Large desktop 1280px+ */
+    @media(min-width:1280px){
+      .tgrid { grid-template-columns: repeat(5,1fr); }
+      .tgrid.exec-grid { grid-template-columns: repeat(4,1fr); }
+      .hero { padding: 120px 60px 104px; }
+    }
+
+    /* Touch: larger tap targets, iOS font fix */
+    @media(hover:none){
+      .ftab { min-height: 48px; padding: 14px 16px; }
+      .wcard-li { min-height: 44px; }
+      .cta-btn { min-height: 52px; }
+      .hdr-back { min-height: 44px; }
+    }
+
+    /* Safe area — notch / home bar devices */
+    .hdr { padding-top: env(safe-area-inset-top, 0px); height: calc(58px + env(safe-area-inset-top, 0px)); }
+    .hero { padding-top: calc(88px + env(safe-area-inset-top, 0px)); }
+    .sfoot { padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+
+    /* Filter bar sticky offset corrects for taller safe-area header */
+    .fbar { top: calc(58px + env(safe-area-inset-top, 0px)); }
+
+  </style>
+</head>
+<body>
+
+<header class="hdr">
+  <a href="#" class="hdr-back">
+    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 2L4 7l5 5"/></svg>
+    Store
+  </a>
+  <a href="#" class="hdr-logo">SPACE</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-floats">
+    <div class="fa" style="width:80px;height:80px;background:var(--orange);top:14%;left:7%;animation-delay:0s"></div>
+    <div class="fa" style="width:55px;height:55px;background:#fff;top:22%;right:9%;animation-delay:1.4s"></div>
+    <div class="fa" style="width:42px;height:42px;background:var(--orange);bottom:22%;left:13%;animation-delay:.8s"></div>
+    <div class="fa" style="width:68px;height:68px;background:#fff;bottom:28%;right:7%;animation-delay:2s"></div>
+  </div>
+  <!-- Shield + Sword emblem — sits behind title text -->
+  <svg class="hero-emblem" viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Shield outline -->
+    <path d="M200 20 L360 80 L360 240 Q360 370 200 440 Q40 370 40 240 L40 80 Z"
+      fill="white" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Shield inner border -->
+    <path d="M200 50 L336 102 L336 242 Q336 352 200 412 Q64 352 64 242 L64 102 Z"
+      fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round" opacity=".5"/>
+    <!-- Horizontal crossguard of sword -->
+    <rect x="130" y="200" width="140" height="12" rx="6" fill="white"/>
+    <!-- Sword blade — pointing up through shield -->
+    <rect x="196" y="60" width="8" height="180" rx="4" fill="white"/>
+    <!-- Blade tip -->
+    <polygon points="200,36 192,80 208,80" fill="white"/>
+    <!-- Sword grip / handle -->
+    <rect x="195" y="212" width="10" height="60" rx="5" fill="white" opacity=".8"/>
+    <!-- Pommel -->
+    <circle cx="200" cy="278" r="10" fill="white"/>
+    <!-- Small decorative SPACE S in shield centre -->
+    <text x="200" y="360" text-anchor="middle" font-family="sans-serif" font-weight="900"
+      font-size="52" fill="white" opacity=".4" letter-spacing="-2">S</text>
+  </svg>
+
+  <div class="hero-inner">
+    <!-- Hero graphic: shield with team silhouettes -->
+    <div style="display:flex;justify-content:center;margin-bottom:22px">
+      <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Outer glow circles -->
+        <circle cx="45" cy="45" r="45" fill="rgba(255,255,255,.05)"/>
+        <circle cx="45" cy="45" r="34" fill="rgba(255,255,255,.07)"/>
+        <!-- Shield body -->
+        <path d="M45 16 L68 25 L68 46 Q68 64 45 75 Q22 64 22 46 L22 25 Z"
+          fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Inner shield ring -->
+        <path d="M45 22 L63 30 L63 47 Q63 61 45 70 Q27 61 27 47 L27 30 Z"
+          fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-linejoin="round"/>
+        <!-- Centre person silhouette (larger) -->
+        <circle cx="45" cy="38" r="5.5" fill="white" opacity=".9"/>
+        <path d="M34 56 Q34 46 45 46 Q56 46 56 56" fill="rgba(255,255,255,.85)" stroke="none"/>
+        <!-- Left person silhouette (smaller) -->
+        <circle cx="33" cy="40" r="4" fill="white" opacity=".55"/>
+        <path d="M25 55 Q25 47 33 47 Q41 47 41 55" fill="rgba(255,255,255,.45)" stroke="none"/>
+        <!-- Right person silhouette (smaller) -->
+        <circle cx="57" cy="40" r="4" fill="white" opacity=".55"/>
+        <path d="M49 55 Q49 47 57 47 Q65 47 65 55" fill="rgba(255,255,255,.45)" stroke="none"/>
+        <!-- Orange accent star top of shield -->
+        <circle cx="45" cy="19" r="4" fill="#ff7200"/>
+        <path d="M45 15.5 L46 18 L48.5 18 L46.5 19.5 L47.3 22 L45 20.5 L42.7 22 L43.5 19.5 L41.5 18 L44 18 Z" fill="white" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="hero-badge"><div class="hbd"></div><span>Meet the Team</span></div>
+    <h1 class="hero-title">Space <em>Warriors.</em></h1>
+    <p class="hero-sub">The people who make SPACE what it is — from the boardroom to the shop floor, every warrior plays their part.</p>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-n">30<sup>+</sup></span><span class="hs-l">Warriors</span></div>
+      <div class="hs"><span class="hs-n">5<sup>+</sup></span><span class="hs-l">Nationalities</span></div>
+      <div class="hs"><span class="hs-n">35<sup>+</sup></span><span class="hs-l">Yrs Strong</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER -->
+<div class="fbar">
+  <div class="finner">
+    <button class="ftab active" onclick="setTab(this,'all')">All Warriors</button>
+    <button class="ftab" onclick="setTab(this,'exec')">Leadership</button>
+    <button class="ftab" onclick="setTab(this,'sales')">Sales</button>
+    <button class="ftab" onclick="setTab(this,'ops')">Operations</button>
+    <button class="ftab" onclick="setTab(this,'merch')">Merchandisers</button>
+    <button class="ftab" onclick="setTab(this,'logi')">Logistics</button>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════
+     SECTION 1 — LEADERSHIP
+═════════════════════════════════════ -->
+<div class="dept-block" data-dept="exec">
+  <div class="dept-hd">
+    <div>
+      <p class="dept-ew">Leadership</p>
+      <h2 class="dept-title">Leadership</h2>
+      <p class="dept-nick">The team behind every strategy and decision at SPACE.</p>
+    </div>
+    <span class="dept-count">5 Warriors</span>
+  </div>
+  <div class="commander-row">
+<div class="wcard exec commander" data-tags="exec">
+      <div class="wfun" data-fact="Founder spirit still runs the show. Every major decision passes through this desk.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#E8EEFF"/>
+          <rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/>
+          <rect x="54" y="112" width="22" height="28" fill="#fff" rx="2"/>
+          <polygon points="65,116 59,126 65,140 71,126" fill="#ff7200"/>
+          <polygon points="54,112 42,124 54,128" fill="#010e50"/>
+          <polygon points="76,112 88,124 76,128" fill="#010e50"/>
+          <!-- Rank stars -->
+          <text x="28" y="122" font-size="10" fill="#ff7200">★</text>
+          <text x="84" y="122" font-size="10" fill="#ff7200">★</text>
+          <text x="56" y="148" font-size="7" fill="rgba(255,255,255,.4)" text-anchor="middle" font-weight="800" letter-spacing="1">MD</text>
+          <!-- Head mature skin -->
+          <ellipse cx="65" cy="82" rx="34" ry="38" fill="#C8956A"/>
+          <!-- Silver hair short -->
+          <rect x="31" y="52" width="68" height="20" rx="10 10 0 0" fill="#8a8a9a"/>
+          <ellipse cx="65" cy="52" rx="34" ry="10" fill="#9a9aaa"/>
+          <!-- Ears -->
+          <ellipse cx="31" cy="84" rx="6" ry="9" fill="#B07850"/>
+          <ellipse cx="99" cy="84" rx="6" ry="9" fill="#B07850"/>
+          <!-- Glasses thick frame -->
+          <rect x="40" y="78" width="20" height="14" rx="4" fill="none" stroke="#2a2a3a" stroke-width="3"/>
+          <rect x="70" y="78" width="20" height="14" rx="4" fill="none" stroke="#2a2a3a" stroke-width="3"/>
+          <line x1="60" y1="85" x2="70" y2="85" stroke="#2a2a3a" stroke-width="2.5"/>
+          <line x1="31" y1="85" x2="40" y2="85" stroke="#2a2a3a" stroke-width="2.5"/>
+          <line x1="90" y1="85" x2="99" y2="85" stroke="#2a2a3a" stroke-width="2.5"/>
+          <!-- Eyes behind glasses -->
+          <ellipse cx="50" cy="85" rx="5" ry="5" fill="#2a1a0a"/>
+          <ellipse cx="80" cy="85" rx="5" ry="5" fill="#2a1a0a"/>
+          <circle cx="52" cy="83" r="1.5" fill="#fff"/>
+          <circle cx="82" cy="83" r="1.5" fill="#fff"/>
+          <!-- Nose prominent -->
+          <ellipse cx="65" cy="96" rx="5" ry="4" fill="#A07050" opacity=".5"/>
+          <!-- Warm confident smile -->
+          <path d="M52 106 Q65 118 78 106" stroke="#7a4020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Mature lines -->
+          <path d="M41 72 Q47 70 53 72" stroke="#B07050" stroke-width="1" fill="none" opacity=".4"/>
+          <path d="M77 72 Q83 70 89 72" stroke="#B07050" stroke-width="1" fill="none" opacity=".4"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Ashok Daryanani</div>
+        <div class="wcard-role">Founder &amp; CEO</div>
+        <div class="wtags"><span class="tag tn">Leadership</span><span class="tag to">Founder</span></div>
+        <a href="https://linkedin.com/in/ashok-daryanani" target="_blank" class="wcard-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="tgrid exec-grid">
+
+    <!-- KESHAV — Regional Sales Manager — sharp professional look -->
+    <div class="wcard exec r d1" data-tags="exec">
+      <div class="wfun" data-fact="Knows every retail buyer in the region by name. And their KPIs.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#EEF0FC"/>
+          <rect x="22" y="114" width="86" height="36" fill="#021688" rx="4"/>
+          <rect x="54" y="112" width="22" height="28" fill="#fff" rx="2"/>
+          <polygon points="65,116 59,128 65,142 71,128" fill="#ff7200"/>
+          <polygon points="54,112 43,124 54,128" fill="#010e50"/>
+          <polygon points="76,112 87,124 76,128" fill="#010e50"/>
+          <text x="28" y="122" font-size="10" fill="#ff7200">★</text>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#C08050"/>
+          <!-- Dark neat hair -->
+          <rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#1a0a0a"/>
+          <ellipse cx="65" cy="52" rx="33" ry="9" fill="#2a1a1a"/>
+          <!-- Ears -->
+          <ellipse cx="32" cy="84" rx="6" ry="9" fill="#A06030"/>
+          <ellipse cx="98" cy="84" rx="6" ry="9" fill="#A06030"/>
+          <!-- Eyes -->
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#2a1a0a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#2a1a0a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <!-- Brows thick confident -->
+          <rect x="43" y="74" width="14" height="3.5" rx="1.5" fill="#1a0a0a"/>
+          <rect x="73" y="74" width="14" height="3.5" rx="1.5" fill="#1a0a0a"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="93" rx="5" ry="3.5" fill="#805030" opacity=".4"/>
+          <!-- Strong confident smile -->
+          <path d="M52 104 Q65 116 78 104" stroke="#5a3010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Moustache subtle -->
+          <path d="M55 99 Q65 103 75 99" stroke="#1a0a0a" stroke-width="1.5" fill="none" opacity=".3"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Keshav Garedia</div>
+        <div class="wcard-role">Regional Sales Manager</div>
+        <div class="wtags"><span class="tag tn">Leadership</span><span class="tag to">Sales</span></div>
+        <a href="https://linkedin.com/in/keshav-garedia" target="_blank" class="wcard-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- SAMEER — Marketing Executive — creative, cap -->
+    <div class="wcard exec r d2" data-tags="exec">
+      <div class="wfun" data-fact="Behind every campaign visual and every viral post. Still always on time.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#E8F0FF"/>
+          <rect x="22" y="114" width="86" height="36" fill="#021688" rx="4"/>
+          <text x="65" y="130" font-size="7" fill="rgba(255,255,255,.45)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text>
+          <!-- Star left -->
+          <text x="28" y="122" font-size="10" fill="#ff7200">★</text>
+          <!-- Head darker skin -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#8D5524"/>
+          <!-- Short hair + beard -->
+          <ellipse cx="65" cy="54" rx="33" ry="16" fill="#1a1a1a"/>
+          <rect x="32" y="54" width="66" height="12" rx="0 0 0 0" fill="#1a1a1a"/>
+          <!-- Full beard -->
+          <ellipse cx="65" cy="114" rx="24" ry="10" fill="#111" opacity=".4"/>
+          <path d="M40 102 Q42 118 65 120 Q88 118 90 102" fill="#111" opacity=".3"/>
+          <!-- Ears -->
+          <ellipse cx="32" cy="84" rx="6" ry="9" fill="#6a3510"/>
+          <ellipse cx="98" cy="84" rx="6" ry="9" fill="#6a3510"/>
+          <!-- Eyes -->
+          <ellipse cx="50" cy="83" rx="6.5" ry="6" fill="#1a1a1a"/>
+          <ellipse cx="80" cy="83" rx="6.5" ry="6" fill="#1a1a1a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <!-- Brows -->
+          <rect x="43" y="74" width="14" height="3" rx="1.5" fill="#1a1a1a"/>
+          <rect x="73" y="74" width="14" height="3" rx="1.5" fill="#1a1a1a"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="93" rx="5" ry="4" fill="#5a2e0a" opacity=".4"/>
+          <!-- Wide smile with teeth -->
+          <path d="M52 104 Q65 118 78 104" stroke="#4a2010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="57" y="104" width="16" height="6" rx="3" fill="#fff" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Sameer Bathusha</div>
+        <div class="wcard-role">Marketing Manager</div>
+        <div class="wtags"><span class="tag tn">Leadership</span><span class="tag tp">Marketing</span></div>
+        <a href="https://linkedin.com/in/sameer-bathusha" target="_blank" class="wcard-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- RAJ — Finance Manager — neat, professional -->
+    <div class="wcard exec r d3" data-tags="exec">
+      <div class="wfun" data-fact="Every number balances. Every time. Ask him to check the books at midnight — he will.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#FFF0E8"/>
+          <rect x="22" y="114" width="86" height="36" fill="#021688" rx="4"/>
+          <rect x="54" y="112" width="22" height="28" fill="#fff" rx="2"/>
+          <polygon points="65,116 59,128 65,142 71,128" fill="#ff7200"/>
+          <polygon points="54,112 43,124 54,128" fill="#010e50"/>
+          <polygon points="76,112 87,124 76,128" fill="#010e50"/>
+          <!-- Star left -->
+          <text x="28" y="122" font-size="10" fill="#ff7200">★</text>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="32" ry="37" fill="#D4956A"/>
+          <!-- Dark hair neat side part -->
+          <path d="M33 62 Q48 48 82 52 Q98 56 98 66" fill="#1a0a0a"/>
+          <rect x="33" y="60" width="65" height="14" rx="0 0 0 0" fill="#1a0a0a"/>
+          <!-- Part line -->
+          <line x1="56" y1="52" x2="56" y2="68" stroke="#2a1a1a" stroke-width="1.5" opacity=".4"/>
+          <!-- Ears -->
+          <ellipse cx="33" cy="84" rx="6" ry="8" fill="#B07050"/>
+          <ellipse cx="97" cy="84" rx="6" ry="8" fill="#B07050"/>
+          <!-- Eyes -->
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#2a1a0a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#2a1a0a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <!-- Brows serious -->
+          <path d="M43 75 Q50 71 57 75" stroke="#1a0a0a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M73 75 Q80 71 87 75" stroke="#1a0a0a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".4"/>
+          <!-- Smile measured -->
+          <path d="M53 104 Q65 114 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Red tie finance -->
+          <polygon points="65,112 60,128 65,144 70,128" fill="#cc2200"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Raj Venkata</div>
+        <div class="wcard-role">Finance Manager</div>
+        <div class="wtags"><span class="tag tn">Leadership</span><span class="tag tg">Finance</span></div>
+        <a href="https://linkedin.com/in/raj-venkata" target="_blank" class="wcard-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- JAMIL — Operations Manager — relaxed confident -->
+    <div class="wcard exec r d4" data-tags="exec">
+      <div class="wfun" data-fact="Runs all 4 departments' day-to-day flow. Makes it look effortless.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#F0F5FF"/>
+          <rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/>
+          <rect x="54" y="112" width="22" height="28" fill="#fff" rx="2"/>
+          <polygon points="65,116 59,128 65,142 71,128" fill="#ff7200"/>
+          <polygon points="54,112 43,124 54,128" fill="#010e50"/>
+          <polygon points="76,112 87,124 76,128" fill="#010e50"/>
+          <!-- Star left -->
+          <text x="28" y="122" font-size="10" fill="#ff7200">★</text>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#C8956A"/>
+          <!-- Hair medium length dark -->
+          <rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#2a1a1a"/>
+          <rect x="32" y="60" width="10" height="30" rx="5" fill="#2a1a1a"/>
+          <rect x="88" y="60" width="10" height="30" rx="5" fill="#2a1a1a"/>
+          <!-- Stubble beard -->
+          <ellipse cx="65" cy="112" rx="22" ry="9" fill="#2a1a1a" opacity=".3"/>
+          <!-- Ears -->
+          <ellipse cx="32" cy="84" rx="6" ry="9" fill="#A87050"/>
+          <ellipse cx="98" cy="84" rx="6" ry="9" fill="#A87050"/>
+          <!-- Eyes relaxed -->
+          <ellipse cx="50" cy="83" rx="6" ry="5.5" fill="#2a1a1a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="5.5" fill="#2a1a1a"/>
+          <circle cx="52" cy="81" r="1.6" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.6" fill="#fff"/>
+          <!-- Brows arched -->
+          <path d="M43 75 Q50 71 57 74" stroke="#2a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M73 74 Q80 71 87 75" stroke="#2a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#907050" opacity=".4"/>
+          <!-- Easy smile -->
+          <path d="M53 104 Q65 116 77 104" stroke="#6a4030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Jamil Ahmed</div>
+        <div class="wcard-role">Operations Manager</div>
+        <div class="wtags"><span class="tag tn">Leadership</span><span class="tag tg">Ops</span></div>
+        <a href="https://linkedin.com/in/jamil-ahmed" target="_blank" class="wcard-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═════════════════════
+     SECTION 2 — SALES
+═════════════════════ -->
+<div class="dept-block" data-dept="sales">
+  <div class="dept-hd">
+    <div>
+      <p class="dept-ew">Sales Team</p>
+      <h2 class="dept-title">Sales</h2>
+      <p class="dept-nick">Building new connections and expanding SPACE's reach across the region.</p>
+    </div>
+    <span class="dept-count">3 Warriors</span>
+  </div>
+  <div class="tgrid">
+
+    <!-- MIR JAMSHEED — Area Sales Executive -->
+    <div class="wcard r" data-tags="sales">
+      <div class="wfun" data-fact="Fastest to close a new account deal on record. Twice.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#EEF0FC"/>
+          <rect x="22" y="114" width="86" height="36" fill="#021688" rx="4"/>
+          <text x="65" y="132" font-size="7" fill="rgba(255,255,255,.45)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#D4A070"/>
+          <!-- Dark hair -->
+          <rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#1a1a1a"/>
+          <!-- Beard neat -->
+          <path d="M40 104 Q42 118 65 120 Q88 118 90 104" fill="#1a1a1a" opacity=".28"/>
+          <!-- Ears -->
+          <ellipse cx="32" cy="84" rx="5" ry="8" fill="#B08050"/>
+          <ellipse cx="98" cy="84" rx="5" ry="8" fill="#B08050"/>
+          <!-- Eyes -->
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a1a1a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a1a1a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <!-- Brows -->
+          <rect x="43" y="75" width="13" height="3" rx="1.5" fill="#1a1a1a"/>
+          <rect x="73" y="75" width="13" height="3" rx="1.5" fill="#1a1a1a"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="93" rx="5" ry="3.5" fill="#905030" opacity=".38"/>
+          <!-- Smile -->
+          <path d="M53 104 Q65 116 77 104" stroke="#5a3010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Phone prop -->
+          <rect x="90" y="122" width="14" height="22" rx="3" fill="#1a1a1a"/>
+          <rect x="92" y="124" width="10" height="16" rx="2" fill="#4a90d9" opacity=".65"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Mir Jamsheed Ali Khan</div>
+        <div class="wcard-role">Area Sales Executive</div>
+        <div class="wtags"><span class="tag to">Sales</span></div>
+      </div>
+    </div>
+
+    <!-- FATMAH — Sales Executive, hijab -->
+    <div class="wcard r d1" data-tags="sales">
+      <div class="wfun" data-fact="Manages key retail accounts across UAE with zero churn. Zero.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#FFF5F0"/>
+          <rect x="22" y="114" width="86" height="36" fill="#021688" rx="4"/>
+          <text x="65" y="132" font-size="7" fill="rgba(255,255,255,.45)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text>
+          <!-- Hijab navy -->
+          <ellipse cx="65" cy="68" rx="40" ry="44" fill="#021688"/>
+          <rect x="25" y="78" width="80" height="38" fill="#021688"/>
+          <!-- Head -->
+          <ellipse cx="65" cy="84" rx="30" ry="33" fill="#F0C8A0"/>
+          <!-- Ears -->
+          <ellipse cx="35" cy="86" rx="5" ry="7" fill="#D4A880"/>
+          <ellipse cx="95" cy="86" rx="5" ry="7" fill="#D4A880"/>
+          <!-- Eyes expressive -->
+          <ellipse cx="52" cy="82" rx="7" ry="6" fill="#1a1a2e"/>
+          <ellipse cx="78" cy="82" rx="7" ry="6" fill="#1a1a2e"/>
+          <circle cx="54" cy="80" r="2" fill="#fff"/>
+          <circle cx="80" cy="80" r="2" fill="#fff"/>
+          <!-- Lashes -->
+          <path d="M45 78 Q49 74 55 77" stroke="#1a1a2e" stroke-width="1.5" fill="none"/>
+          <path d="M85 78 Q81 74 75 77" stroke="#1a1a2e" stroke-width="1.5" fill="none"/>
+          <!-- Nose -->
+          <ellipse cx="65" cy="92" rx="3" ry="2.5" fill="#C09070" opacity=".4"/>
+          <!-- Warm smile -->
+          <path d="M55 102 Q65 112 75 102" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Blush -->
+          <ellipse cx="43" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/>
+          <ellipse cx="87" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Fatmah Rashded Salem</div>
+        <div class="wcard-role">Sales Executive</div>
+        <div class="wtags"><span class="tag to">Sales</span></div>
+      </div>
+    </div>
+
+    <!-- SALAMAH — Sales Executive, hijab orange -->
+    <div class="wcard r d2" data-tags="sales">
+      <div class="wfun" data-fact="Converts every cold call into a warm handshake. It's a gift.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#FFF8F0"/>
+          <rect x="22" y="114" width="86" height="36" fill="#021688" rx="4"/>
+          <text x="65" y="132" font-size="7" fill="rgba(255,255,255,.45)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text>
+          <!-- Hijab orange accent -->
+          <ellipse cx="65" cy="68" rx="40" ry="44" fill="#cc4400"/>
+          <rect x="25" y="78" width="80" height="38" fill="#cc4400"/>
+          <!-- Head -->
+          <ellipse cx="65" cy="84" rx="30" ry="33" fill="#D4A880"/>
+          <ellipse cx="35" cy="86" rx="5" ry="7" fill="#B88060"/>
+          <ellipse cx="95" cy="86" rx="5" ry="7" fill="#B88060"/>
+          <!-- Eyes -->
+          <ellipse cx="52" cy="82" rx="6.5" ry="6" fill="#2a1a2e"/>
+          <ellipse cx="78" cy="82" rx="6.5" ry="6" fill="#2a1a2e"/>
+          <circle cx="54" cy="80" r="1.8" fill="#fff"/>
+          <circle cx="80" cy="80" r="1.8" fill="#fff"/>
+          <path d="M45 78 Q49 74 55 77" stroke="#2a1a2e" stroke-width="1.5" fill="none"/>
+          <path d="M85 78 Q81 74 75 77" stroke="#2a1a2e" stroke-width="1.5" fill="none"/>
+          <ellipse cx="65" cy="92" rx="3" ry="2.5" fill="#C09070" opacity=".4"/>
+          <path d="M55 102 Q65 113 75 102" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="43" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/>
+          <ellipse cx="87" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Salamah Omar</div>
+        <div class="wcard-role">Sales Executive</div>
+        <div class="wtags"><span class="tag to">Sales</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═════════════════════
+     SECTION 3 — OPERATIONS
+═════════════════════ -->
+<div class="dept-block" data-dept="ops">
+  <div class="dept-hd">
+    <div>
+      <p class="dept-ew">Operations Team</p>
+      <h2 class="dept-title">The Engine Room</h2>
+      <p class="dept-nick">"If it moves, it's because they made it happen."</p>
+    </div>
+    <span class="dept-count">4 Warriors</span>
+  </div>
+  <div class="tgrid">
+
+    <!-- AJAY — Operations Executive -->
+    <div class="wcard r" data-tags="ops">
+      <div class="wfun" data-fact="First in, last out. Every single day.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#F0F8FF"/>
+          <rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/>
+          <rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <text x="65" y="148" font-size="6" fill="rgba(255,255,255,.4)" text-anchor="middle" font-weight="800">OPS</text>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#C8956A"/>
+          <!-- Cap navy -->
+          <rect x="32" y="52" width="66" height="16" rx="8 8 0 0" fill="#021688"/>
+          <ellipse cx="65" cy="68" rx="36" ry="6" fill="#021688"/>
+          <!-- Ears -->
+          <ellipse cx="32" cy="84" rx="6" ry="9" fill="#A87050"/>
+          <ellipse cx="98" cy="84" rx="6" ry="9" fill="#A87050"/>
+          <!-- Eyes -->
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a1a1a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a1a1a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <rect x="43" y="74" width="13" height="3" rx="1.5" fill="#1a1a1a"/>
+          <rect x="73" y="74" width="13" height="3" rx="1.5" fill="#1a1a1a"/>
+          <ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".4"/>
+          <path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Ajay Kuchhadiya</div>
+        <div class="wcard-role">Operations Executive</div>
+        <div class="wtags"><span class="tag tg">Operations</span></div>
+      </div>
+    </div>
+
+    <!-- ANSIL — Operations Executive -->
+    <div class="wcard r d1" data-tags="ops">
+      <div class="wfun" data-fact="Handles three departments' logistics queries simultaneously without breaking a sweat.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#F0FFF8"/>
+          <rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/>
+          <rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <!-- Head light -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#D4A070"/>
+          <!-- Dark hair short neat -->
+          <rect x="32" y="52" width="66" height="16" rx="8 8 0 0" fill="#1a0a0a"/>
+          <!-- Light beard -->
+          <ellipse cx="65" cy="112" rx="20" ry="8" fill="#1a0a0a" opacity=".2"/>
+          <ellipse cx="32" cy="84" rx="5" ry="8" fill="#B08050"/>
+          <ellipse cx="98" cy="84" rx="5" ry="8" fill="#B08050"/>
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a0a0a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a0a0a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <rect x="43" y="75" width="13" height="3" rx="1.5" fill="#1a0a0a"/>
+          <rect x="73" y="75" width="13" height="3" rx="1.5" fill="#1a0a0a"/>
+          <ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".38"/>
+          <path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Ansil Haneef</div>
+        <div class="wcard-role">Operations Executive</div>
+        <div class="wtags"><span class="tag tg">Operations</span></div>
+      </div>
+    </div>
+
+    <!-- MUJAHID — Operations Executive -->
+    <div class="wcard r d2" data-tags="ops">
+      <div class="wfun" data-fact="Master of process. Give him a problem, he gives back a system.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#FFF5E8"/>
+          <rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/>
+          <rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#B87848"/>
+          <!-- Short fade hair -->
+          <ellipse cx="65" cy="55" rx="33" ry="15" fill="#1a1a1a"/>
+          <rect x="32" y="55" width="66" height="12" rx="0 0 0 0" fill="#1a1a1a"/>
+          <!-- Full beard -->
+          <path d="M36 100 Q38 120 65 122 Q92 120 94 100" fill="#1a1a1a" opacity=".35"/>
+          <ellipse cx="32" cy="84" rx="6" ry="9" fill="#955030"/>
+          <ellipse cx="98" cy="84" rx="6" ry="9" fill="#955030"/>
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a1a1a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a1a1a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <rect x="43" y="74" width="14" height="3.5" rx="1.5" fill="#1a1a1a"/>
+          <rect x="73" y="74" width="14" height="3.5" rx="1.5" fill="#1a1a1a"/>
+          <ellipse cx="65" cy="93" rx="5" ry="4" fill="#703020" opacity=".35"/>
+          <path d="M53 103 Q65 114 77 103" stroke="#5a2e10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Mujahid Mustafa</div>
+        <div class="wcard-role">Operations Executive</div>
+        <div class="wtags"><span class="tag tg">Operations</span></div>
+      </div>
+    </div>
+
+    <!-- SHAM — Operations Executive -->
+    <div class="wcard r d3" data-tags="ops">
+      <div class="wfun" data-fact="The calm one in any storm. If Sham is relaxed, everything is fine.">★</div>
+      <div class="wcard-av">
+        <svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="65" cy="74" r="64" fill="#F0F0FF"/>
+          <rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/>
+          <rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/>
+          <!-- Head -->
+          <ellipse cx="65" cy="82" rx="33" ry="38" fill="#D4A574"/>
+          <!-- Hair medium -->
+          <rect x="33" y="52" width="64" height="18" rx="9 9 0 0" fill="#1a0a0a"/>
+          <rect x="33" y="60" width="10" height="32" rx="5" fill="#1a0a0a"/>
+          <rect x="87" y="60" width="10" height="32" rx="5" fill="#1a0a0a"/>
+          <ellipse cx="33" cy="84" rx="5" ry="8" fill="#B08050"/>
+          <ellipse cx="97" cy="84" rx="5" ry="8" fill="#B08050"/>
+          <ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a0a0a"/>
+          <ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a0a0a"/>
+          <circle cx="52" cy="81" r="1.8" fill="#fff"/>
+          <circle cx="82" cy="81" r="1.8" fill="#fff"/>
+          <path d="M43 75 Q50 71 57 75" stroke="#1a0a0a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M73 75 Q80 71 87 75" stroke="#1a0a0a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".38"/>
+          <path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wcard-body">
+        <div class="wcard-name">Sham Muhiyiddeen</div>
+        <div class="wcard-role">Operations Executive</div>
+        <div class="wtags"><span class="tag tg">Operations</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═════════════════════
+     SECTION 4 — MERCHANDISERS
+═════════════════════ -->
+<div class="dept-block" data-dept="merch">
+  <div class="dept-hd">
+    <div>
+      <p class="dept-ew">Merchandising Team</p>
+      <h2 class="dept-title">The Merch Squad</h2>
+      <p class="dept-nick">The faces in every store and the hands behind every display. They are how our customers experience SPACE.</p>
+      <p class="dept-nick">"They make the products impossible to walk past."</p>
+    </div>
+    <span class="dept-count">16 Warriors</span>
+  </div>
+  <div class="tgrid">
+    <!-- Helper macro: orange SPACE uniform for all merchandisers -->
+
+    <!-- ARJAN -->
+    <div class="wcard r" data-tags="merch">
+      <div class="wfun" data-fact="Sets up displays with military precision. Every product angle is intentional.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFF5E0"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="33" ry="38" fill="#C8956A"/><rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#1a0a0a"/><ellipse cx="32" cy="84" rx="5" ry="8" fill="#A87050"/><ellipse cx="98" cy="84" rx="5" ry="8" fill="#A87050"/><ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a0a0a"/><ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a0a0a"/><circle cx="52" cy="81" r="1.8" fill="#fff"/><circle cx="82" cy="81" r="1.8" fill="#fff"/><rect x="43" y="75" width="13" height="3" rx="1.5" fill="#1a0a0a"/><rect x="73" y="75" width="13" height="3" rx="1.5" fill="#1a0a0a"/><ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".4"/><path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Arjan Abo Abo Guimalan</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- DECELYN — female Filipina -->
+    <div class="wcard r d1" data-tags="merch">
+      <div class="wfun" data-fact="Knows exactly where every SKU lives in every store she covers.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFEEF8"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F5C8A0"/><ellipse cx="65" cy="56" rx="32" ry="18" fill="#2a1a0a"/><rect x="33" y="60" width="10" height="42" rx="5" fill="#2a1a0a"/><rect x="87" y="60" width="10" height="42" rx="5" fill="#2a1a0a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D8A880"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D8A880"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#2a1a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#2a1a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 77 Q49 73 56 76" stroke="#2a1a0a" stroke-width="1.5" fill="none"/><path d="M86 77 Q81 73 74 76" stroke="#2a1a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Decelyn Quilitar Barnachea</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- EDERLYN — female -->
+    <div class="wcard r d2" data-tags="merch">
+      <div class="wfun" data-fact="Can restock a full gondola unit in record time. She timed herself.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFF0FF"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F0C09A"/><ellipse cx="65" cy="55" rx="32" ry="16" fill="#3D2B1F"/><ellipse cx="65" cy="50" rx="16" ry="14" fill="#4a3428"/><rect x="64" y="50" width="11" height="38" rx="5" fill="#3D2B1F"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="51" cy="83" rx="7" ry="6" fill="#3D2B1F"/><ellipse cx="79" cy="83" rx="7" ry="6" fill="#3D2B1F"/><circle cx="53" cy="81" r="2" fill="#fff"/><circle cx="81" cy="81" r="2" fill="#fff"/><path d="M44 77 Q49 73 56 76" stroke="#3D2B1F" stroke-width="1.5" fill="none"/><path d="M86 77 Q81 73 74 76" stroke="#3D2B1F" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 114 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Ederlyn Amante</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- FYI ADANA — female -->
+    <div class="wcard r d3" data-tags="merch">
+      <div class="wfun" data-fact="Has the most creative display ideas on the team. Always fresh.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#E8FFF5"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F5D0A0"/><ellipse cx="65" cy="56" rx="32" ry="18" fill="#1a0a0a"/><rect x="33" y="58" width="10" height="44" rx="5" fill="#1a0a0a"/><rect x="87" y="58" width="10" height="44" rx="5" fill="#1a0a0a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D8A880"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D8A880"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">FYI Adana</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- GILDA — female Filipina -->
+    <div class="wcard r d4" data-tags="merch">
+      <div class="wfun" data-fact="Every shelf she sets up wins the attention test. Every time.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#F5EEFF"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#ECC090"/><ellipse cx="65" cy="56" rx="32" ry="18" fill="#2a1010"/><ellipse cx="49" cy="64" rx="10" ry="14" fill="#2a1010"/><ellipse cx="81" cy="64" rx="10" ry="14" fill="#2a1010"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#2a1010"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#2a1010"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#2a1010" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#2a1010" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#B08060" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Gilda De Leon Flores</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- GLADYS — female -->
+    <div class="wcard r d5" data-tags="merch">
+      <div class="wfun" data-fact="Holds the team record for most stores visited in a single day.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFF0E8"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F0C090"/><ellipse cx="65" cy="55" rx="32" ry="18" fill="#3a2010"/><rect x="33" y="58" width="10" height="46" rx="5" fill="#3a2010"/><rect x="87" y="58" width="10" height="46" rx="5" fill="#3a2010"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#3a2010"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#3a2010"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#3a2010" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#3a2010" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#B08060" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/><ellipse cx="87" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Gladys Castaneda Mamaril</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- GRACE — female, bun hair -->
+    <div class="wcard r" data-tags="merch">
+      <div class="wfun" data-fact="Turns any fixture into an eye-catching display. Natural talent.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#E8F5FF"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F5C898"/><ellipse cx="65" cy="55" rx="28" ry="16" fill="#2a1a0a"/><ellipse cx="65" cy="49" rx="13" ry="13" fill="#3a2a1a"/><ellipse cx="65" cy="49" rx="8" ry="8" fill="#4a3a2a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#2a1a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#2a1a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#2a1a0a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#2a1a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".35"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Grace Valdez Del Rosario</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- HARLENE — female, longer hair -->
+    <div class="wcard r d1" data-tags="merch">
+      <div class="wfun" data-fact="The go-to for store planogram queries. Encyclopaedic knowledge.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFFAEE"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#ECC090"/><rect x="33" y="52" width="64" height="18" rx="9 9 0 0" fill="#1a0a0a"/><rect x="33" y="58" width="10" height="50" rx="5" fill="#1a0a0a"/><rect x="87" y="58" width="10" height="50" rx="5" fill="#1a0a0a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#C88858"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#C88858"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#B08060" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Harlene Delos Santos</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- JOHN BOBBY — male -->
+    <div class="wcard r d2" data-tags="merch">
+      <div class="wfun" data-fact="Doubles as the team photographer. Product shots are always top-tier.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#F0F8EE"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="33" ry="38" fill="#C8956A"/><rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#1a0a0a"/><ellipse cx="32" cy="84" rx="5" ry="8" fill="#A87050"/><ellipse cx="98" cy="84" rx="5" ry="8" fill="#A87050"/><ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a0a0a"/><ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a0a0a"/><circle cx="52" cy="81" r="1.8" fill="#fff"/><circle cx="82" cy="81" r="1.8" fill="#fff"/><rect x="43" y="74" width="13" height="3" rx="1.5" fill="#1a0a0a"/><rect x="73" y="74" width="13" height="3" rx="1.5" fill="#1a0a0a"/><ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".4"/><path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">John Bobby</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- LEORA — female -->
+    <div class="wcard r d3" data-tags="merch">
+      <div class="wfun" data-fact="Cheerful energy that keeps the whole team motivated on long store days.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFF5EE"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F0C8A0"/><rect x="33" y="52" width="64" height="18" rx="9 9 0 0" fill="#2a1a0a"/><rect x="33" y="58" width="10" height="44" rx="5" fill="#2a1a0a"/><rect x="87" y="58" width="10" height="44" rx="5" fill="#2a1a0a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D4A070"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D4A070"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#2a1a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#2a1a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#2a1a0a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#2a1a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Leora Anne Cudalina</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- MAE JHOANA — female -->
+    <div class="wcard r d4" data-tags="merch">
+      <div class="wfun" data-fact="Her product facing always looks like a magazine shoot.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#EEF5FF"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#EEC890"/><ellipse cx="65" cy="55" rx="30" ry="18" fill="#1a0a0a"/><ellipse cx="65" cy="50" rx="14" ry="12" fill="#2a1a1a"/><rect x="63" y="50" width="10" height="36" rx="5" fill="#1a0a0a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#B08060" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/><ellipse cx="87" cy="94" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Mae Jhoana Acuna Purio</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- MARY JOYCE — female -->
+    <div class="wcard r d5" data-tags="merch">
+      <div class="wfun" data-fact="Never misses a replenishment cycle. Not once in her entire tenure.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFFAEE"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F5C898"/><rect x="33" y="52" width="64" height="18" rx="9 9 0 0" fill="#2a1010"/><rect x="33" y="60" width="10" height="44" rx="5" fill="#2a1010"/><rect x="87" y="60" width="10" height="44" rx="5" fill="#2a1010"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#2a1010"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#2a1010"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#2a1010" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#2a1010" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Mary Joyce Glindo Dilay</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- MELANIE — female -->
+    <div class="wcard r" data-tags="merch">
+      <div class="wfun" data-fact="Can set up a full new store fixture layout in under 3 hours.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#F5F0FF"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#ECC090"/><ellipse cx="65" cy="55" rx="28" ry="16" fill="#3D2B1F"/><rect x="64" y="50" width="11" height="36" rx="5" fill="#3D2B1F"/><ellipse cx="65" cy="50" rx="13" ry="13" fill="#4a3428"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="51" cy="83" rx="7" ry="6" fill="#3D2B1F"/><ellipse cx="79" cy="83" rx="7" ry="6" fill="#3D2B1F"/><circle cx="53" cy="81" r="2" fill="#fff"/><circle cx="81" cy="81" r="2" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#3D2B1F" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#3D2B1F" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 114 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Melanie Layon Mendoza</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- REDIET — female, Eritrean features -->
+    <div class="wcard r d1" data-tags="merch">
+      <div class="wfun" data-fact="Always brings fresh energy and perspective to every store visit.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFF8F0"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="33" ry="38" fill="#8D5524"/><ellipse cx="65" cy="60" rx="38" ry="28" fill="#1a1a1a"/><ellipse cx="47" cy="68" rx="14" ry="18" fill="#1a1a1a"/><ellipse cx="83" cy="68" rx="14" ry="18" fill="#1a1a1a"/><ellipse cx="65" cy="55" rx="24" ry="18" fill="#1a1a1a"/><ellipse cx="32" cy="84" rx="6" ry="9" fill="#6a3510"/><ellipse cx="98" cy="84" rx="6" ry="9" fill="#6a3510"/><ellipse cx="50" cy="83" rx="6.5" ry="6" fill="#1a1a1a"/><ellipse cx="80" cy="83" rx="6.5" ry="6" fill="#1a1a1a"/><circle cx="52" cy="81" r="1.8" fill="#fff"/><circle cx="82" cy="81" r="1.8" fill="#fff"/><path d="M44 77 Q49 73 56 76" stroke="#1a1a1a" stroke-width="1.5" fill="none"/><path d="M86 77 Q81 73 74 76" stroke="#1a1a1a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="5" ry="3.5" fill="#5a2e0a" opacity=".4"/><path d="M53 103 Q65 115 77 103" stroke="#4a2010" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="57" y="103" width="16" height="6" rx="3" fill="#fff" opacity=".8"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Rediet Teshome</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- RONALYN — female -->
+    <div class="wcard r d2" data-tags="merch">
+      <div class="wfun" data-fact="Consistently the highest-scoring store visit reports on the team.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#E8FFF0"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#F5C890"/><ellipse cx="65" cy="56" rx="32" ry="18" fill="#2a1a1a"/><rect x="33" y="60" width="10" height="44" rx="5" fill="#2a1a1a"/><rect x="87" y="60" width="10" height="44" rx="5" fill="#2a1a1a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#D0A070"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#2a1a1a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#2a1a1a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#2a1a1a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#2a1a1a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#C09070" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/><ellipse cx="87" cy="95" rx="7" ry="4" fill="#ffb5a0" opacity=".3"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Ronalyn Arpia</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+    <!-- RUSELLE — female -->
+    <div class="wcard r d3" data-tags="merch">
+      <div class="wfun" data-fact="Spot her on the floor — she's always the one straightening the last unit.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFFAEE"/><rect x="22" y="114" width="86" height="36" fill="#ff7200" rx="4"/><text x="65" y="132" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle" font-weight="800" letter-spacing="1">SPACE</text><ellipse cx="65" cy="82" rx="32" ry="37" fill="#EEC090"/><ellipse cx="65" cy="55" rx="30" ry="18" fill="#1a0a0a"/><ellipse cx="65" cy="50" rx="15" ry="13" fill="#2a1a1a"/><rect x="33" y="58" width="10" height="44" rx="5" fill="#1a0a0a"/><rect x="87" y="58" width="10" height="44" rx="5" fill="#1a0a0a"/><ellipse cx="33" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="97" cy="85" rx="5" ry="8" fill="#C89870"/><ellipse cx="51" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><ellipse cx="79" cy="83" rx="6.5" ry="6" fill="#1a0a0a"/><circle cx="53" cy="81" r="1.8" fill="#fff"/><circle cx="81" cy="81" r="1.8" fill="#fff"/><path d="M44 78 Q49 74 56 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><path d="M86 78 Q81 74 74 77" stroke="#1a0a0a" stroke-width="1.5" fill="none"/><ellipse cx="65" cy="93" rx="3" ry="2" fill="#B08060" opacity=".4"/><path d="M55 103 Q65 113 75 103" stroke="#c07060" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Ruselle R Menor</div><div class="wcard-role">Merchandiser</div><div class="wtags"><span class="tag to">Merch</span></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═════════════════════
+     SECTION 5 — LOGISTICS
+═════════════════════ -->
+<div class="dept-block" data-dept="logi">
+  <div class="dept-hd">
+    <div>
+      <p class="dept-ew">Logistics Team</p>
+      <h2 class="dept-title">The Backbone</h2>
+      <p class="dept-nick">"Products don't move themselves. These warriors make it happen."</p>
+    </div>
+    <span class="dept-count">3 Warriors</span>
+  </div>
+  <div class="tgrid">
+
+    <!-- PRATAP — Warehouse Helper -->
+    <div class="wcard r" data-tags="logi">
+      <div class="wfun" data-fact="Knows the exact location of every pallet in the warehouse by memory.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#F0F8FF"/><rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/><rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/><rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/><text x="65" y="148" font-size="6" fill="rgba(255,255,255,.4)" text-anchor="middle" font-weight="800">WAREHOUSE</text><ellipse cx="65" cy="82" rx="33" ry="38" fill="#C8956A"/><rect x="32" y="52" width="66" height="16" rx="8 8 0 0" fill="#021688"/><ellipse cx="65" cy="68" rx="36" ry="6" fill="#021688"/><ellipse cx="32" cy="84" rx="6" ry="9" fill="#A87050"/><ellipse cx="98" cy="84" rx="6" ry="9" fill="#A87050"/><ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a1a1a"/><ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a1a1a"/><circle cx="52" cy="81" r="1.8" fill="#fff"/><circle cx="82" cy="81" r="1.8" fill="#fff"/><rect x="43" y="74" width="13" height="3" rx="1.5" fill="#1a1a1a"/><rect x="73" y="74" width="13" height="3" rx="1.5" fill="#1a1a1a"/><ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".4"/><path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Pratap Mepa Kuchhadiya</div><div class="wcard-role">Warehouse Helper</div><div class="wtags"><span class="tag tg">Logistics</span></div></div>
+    </div>
+
+    <!-- GULSHAN — Driver -->
+    <div class="wcard r d1" data-tags="logi">
+      <div class="wfun" data-fact="Zero late deliveries. A record that stands across the entire fleet.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#F5FFF5"/><rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/><rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/><rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/><text x="65" y="148" font-size="6" fill="rgba(255,255,255,.4)" text-anchor="middle" font-weight="800">DRIVER</text><ellipse cx="65" cy="82" rx="33" ry="38" fill="#D4956A"/><rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#1a0a0a"/><ellipse cx="65" cy="112" rx="20" ry="8" fill="#1a0a0a" opacity=".3"/><ellipse cx="32" cy="84" rx="5" ry="8" fill="#B07050"/><ellipse cx="98" cy="84" rx="5" ry="8" fill="#B07050"/><ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a0a0a"/><ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a0a0a"/><circle cx="52" cy="81" r="1.8" fill="#fff"/><circle cx="82" cy="81" r="1.8" fill="#fff"/><rect x="43" y="74" width="13" height="3" rx="1.5" fill="#1a0a0a"/><rect x="73" y="74" width="13" height="3" rx="1.5" fill="#1a0a0a"/><ellipse cx="65" cy="93" rx="4" ry="3.5" fill="#905030" opacity=".4"/><path d="M53 104 Q65 116 77 104" stroke="#6a3020" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Gulshan Iqbal</div><div class="wcard-role">Driver</div><div class="wtags"><span class="tag tg">Logistics</span></div></div>
+    </div>
+
+    <!-- SYED QAMAR RAZA — Driver -->
+    <div class="wcard r d2" data-tags="logi">
+      <div class="wfun" data-fact="Navigates every Dubai emirate in rush hour like it's a quiet afternoon.">★</div>
+      <div class="wcard-av"><svg viewBox="0 0 130 148" xmlns="http://www.w3.org/2000/svg"><circle cx="65" cy="74" r="64" fill="#FFF8F5"/><rect x="22" y="114" width="86" height="36" fill="#1a1a2e" rx="4"/><rect x="22" y="120" width="86" height="5" fill="#ff7200" opacity=".65"/><rect x="22" y="130" width="86" height="5" fill="#ff7200" opacity=".65"/><text x="65" y="148" font-size="6" fill="rgba(255,255,255,.4)" text-anchor="middle" font-weight="800">DRIVER</text><ellipse cx="65" cy="82" rx="33" ry="38" fill="#C08050"/><rect x="32" y="52" width="66" height="18" rx="9 9 0 0" fill="#1a1a1a"/><path d="M36 100 Q38 118 65 120 Q92 118 94 100" fill="#1a1a1a" opacity=".3"/><ellipse cx="32" cy="84" rx="5" ry="8" fill="#A06030"/><ellipse cx="98" cy="84" rx="5" ry="8" fill="#A06030"/><ellipse cx="50" cy="83" rx="6" ry="6" fill="#1a1a1a"/><ellipse cx="80" cy="83" rx="6" ry="6" fill="#1a1a1a"/><circle cx="52" cy="81" r="1.8" fill="#fff"/><circle cx="82" cy="81" r="1.8" fill="#fff"/><rect x="43" y="74" width="14" height="3.5" rx="1.5" fill="#1a1a1a"/><rect x="73" y="74" width="14" height="3.5" rx="1.5" fill="#1a1a1a"/><ellipse cx="65" cy="93" rx="5" ry="3.5" fill="#804020" opacity=".38"/><path d="M53 103 Q65 114 77 103" stroke="#5a2e10" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="wcard-body"><div class="wcard-name">Syed Qamar Raza</div><div class="wcard-role">Driver</div><div class="wtags"><span class="tag tg">Logistics</span></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <p>Join the Squad</p>
+  <h2>Want to be a<br/><em>Space Warrior?</em></h2>
+  <a href="/cdn-cgi/l/email-protection#3754564552524544774447565452195652" class="cta-btn">View Open Roles</a>
+</div>
+<div class="sfoot">
+  <span class="fc">© 2026 Space Global. All rights reserved.</span>
+  <div class="fl">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const tabs = document.querySelectorAll('.ftab');
+  const blocks = document.querySelectorAll('.dept-block');
+
+  function setTab(el, dept) {
+    tabs.forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    blocks.forEach(b => {
+      if (dept === 'all') { b.style.display = ''; }
+      else { b.style.display = b.dataset.dept === dept ? '' : 'none'; }
+    });
+  }
+
+  function reveal() {
+    document.querySelectorAll('.r:not(.in)').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * .92) el.classList.add('in');
+    });
+  }
+  window.addEventListener('scroll', reveal, { passive: true });
+
+  // Reveal all cards on load immediately — no scroll required
+  setTimeout(() => {
+    document.querySelectorAll('.r').forEach(el => el.classList.add('in'));
+  }, 60);
+</script>
+</body>
+</html>
